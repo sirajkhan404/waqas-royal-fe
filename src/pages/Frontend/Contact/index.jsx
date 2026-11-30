@@ -9,13 +9,13 @@ import {
     WhatsAppOutlined,
     FacebookFilled,
     InstagramFilled,
-    GlobalOutlined,
     SendOutlined,
     MessageFilled,
     UserOutlined,
     MailOutlined,
     FormOutlined,
-    MessageOutlined
+    MessageOutlined,
+    TikTokFilled
 } from '@ant-design/icons';
 
 const Contact = () => {
@@ -58,26 +58,26 @@ const Contact = () => {
     const socialLinks = [
         {
             icon: <WhatsAppOutlined style={{ fontSize: '18px' }} />,
-            href: 'https://wa.me/923466407536',
+            href: 'https://wa.me/92 370 5326459',
             label: 'WhatsApp',
             hoverColor: '#25D366'
         },
         {
             icon: <FacebookFilled style={{ fontSize: '18px' }} />,
-            href: 'https://www.facebook.com/profile.php?id=61587514156324',
+            href: 'https://www.facebook.com/share/1AXHT7QuuV/?mibextid=wwXIfr',
             label: 'Facebook',
             hoverColor: '#1877F2'
         },
         {
             icon: <InstagramFilled style={{ fontSize: '18px' }} />,
-            href: 'https://www.facebook.com/profile.php?id=61587514156324',
+            href: 'https://www.instagram.com/waqasroyal08?evlk=MW1rcGt0NXF2bnk3OQ%3D%3D&utm_source=qr',
             label: 'Instagram',
             hoverColor: '#E4405F'
         },
         {
-            icon: <GlobalOutlined style={{ fontSize: '18px' }} />,
-            href: 'https://my-store-eta-ten.vercel.app',
-            label: 'Website',
+            icon: <TikTokFilled style={{ fontSize: '18px' }} />,
+            href: 'www.tiktok.com/@waqasroyal08',
+            label: 'tiktok',
             hoverColor: '#0d9488'
         }
     ];
@@ -147,7 +147,7 @@ const Contact = () => {
                                     </div>
                                     <div>
                                         <h6 className="fw-bold small opacity-85 mb-1">Location</h6>
-                                        <p className="small opacity-75 mb-0 lh-sm">CoDev, Pakistan</p>
+                                        <p className="small opacity-75 mb-0 lh-sm">Sialkot,Panjab, Pakistan</p>
                                     </div>
                                 </div>
 

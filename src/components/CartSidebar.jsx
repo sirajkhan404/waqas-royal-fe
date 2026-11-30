@@ -132,7 +132,7 @@ const CartSidebar = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* 2. Free Delivery Meter */}
-                {cartItems.length > 0 && (
+                {/* {cartItems.length > 0 && (
                     <div className="px-3 px-sm-4 py-2 border-bottom" style={{ background: "#F7F7F5", borderColor: "#E5E5E0" }}>
                         <div className="d-flex align-items-center justify-content-between mb-1" style={{ fontSize: "11.5px" }}>
                             <span className="fw-semibold text-dark">
@@ -155,7 +155,7 @@ const CartSidebar = ({ isOpen, onClose }) => {
                             />
                         </div>
                     </div>
-                )}
+                )} */}
 
                 {/* 3. Items List Area */}
                 <div className="flex-grow-1 overflow-y-auto px-3 py-3" style={{ overflowX: "hidden" }}>
@@ -229,9 +229,9 @@ const CartSidebar = ({ isOpen, onClose }) => {
                                             </div>
 
                                             {/* Unit Price */}
-                                            <div className="fw-semibold mt-1" style={{ fontSize: "12.5px", color: "#525E46" }}>
+                                            {/* <div className="fw-semibold mt-1" style={{ fontSize: "12.5px", color: "#525E46" }}>
                                                 Rs. {Number(item.price).toLocaleString()}
-                                            </div>
+                                            </div> */}
 
                                             {/* Stepper & Total Row */}
                                             <div className="d-flex align-items-center justify-content-between mt-2 pt-1">
@@ -261,9 +261,9 @@ const CartSidebar = ({ isOpen, onClose }) => {
                                                     </button>
                                                 </div>
 
-                                                <div className="fw-bold text-dark text-end" style={{ fontSize: "13.5px" }}>
+                                                {/* <div className="fw-bold text-dark text-end" style={{ fontSize: "13.5px" }}>
                                                     Rs. {(item.price * item.quantity).toLocaleString()}
-                                                </div>
+                                                </div> */}
                                             </div>
                                         </div>
                                     </div>
@@ -276,7 +276,7 @@ const CartSidebar = ({ isOpen, onClose }) => {
                 {/* 4. Footer Checkout Box */}
                 {cartItems.length > 0 && (
                     <div className="p-3 px-3 px-sm-4 border-top bg-light" style={{ borderColor: "#e2e8f0" }}>
-                        <div className="d-flex justify-content-between align-items-center mb-1">
+                        {/* <div className="d-flex justify-content-between align-items-center mb-1">
                             <span className="text-muted fw-semibold" style={{ fontSize: "13px" }}>Subtotal:</span>
                             <span className="fw-semibold text-dark" style={{ fontSize: "13.5px" }}>Rs. {totalAmount.toLocaleString()}</span>
                         </div>
@@ -285,13 +285,13 @@ const CartSidebar = ({ isOpen, onClose }) => {
                             <span className="fw-semibold text-success" style={{ fontSize: "13px" }}>
                                 {shippingFee === 0 ? "FREE" : `Rs. ${shippingFee}`}
                             </span>
-                        </div>
-                        <div className="d-flex justify-content-between align-items-center mb-3 pt-2 border-top" style={{ borderColor: "#E5E5E0" }}>
+                        </div> */}
+                        {/* <div className="d-flex justify-content-between align-items-center mb-3 pt-2 border-top" style={{ borderColor: "#E5E5E0" }}>
                             <span className="fw-bold text-dark" style={{ fontSize: "14px" }}>Total:</span>
                             <span className="fw-bold fs-6" style={{ color: "#141414" }}>
                                 Rs. {grandTotal.toLocaleString()}
                             </span>
-                        </div>
+                        </div> */}
 
                         <div className="d-flex gap-2">
                             <button

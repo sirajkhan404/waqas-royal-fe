@@ -9,7 +9,6 @@ import {
     WhatsAppOutlined,
     FacebookFilled,
     InstagramFilled,
-    GlobalOutlined,
     EnvironmentFilled,
     PhoneFilled,
     MailFilled,
@@ -18,7 +17,8 @@ import {
     RightOutlined,
     LockFilled,
     CreditCardFilled,
-    CheckCircleFilled
+    CheckCircleFilled,
+    TikTokFilled
 } from '@ant-design/icons'
 
 const Footer = () => {
@@ -166,22 +166,22 @@ const Footer = () => {
                                 {
                                     icon: <WhatsAppOutlined />,
                                     name: 'WhatsApp',
-                                    href: 'https://wa.me/923705326459',
+                                    href: 'https://wa.me/370 5326459',
                                 },
                                 {
                                     icon: <FacebookFilled />,
                                     name: 'Facebook',
-                                    href: 'https://www.facebook.com/profile.php?id=61587514156324',
+                                    href: 'https://www.facebook.com/share/1AXHT7QuuV/?mibextid=wwXIfr',
                                 },
                                 {
                                     icon: <InstagramFilled />,
                                     name: 'Instagram',
-                                    href: 'https://www.facebook.com/profile.php?id=61587514156324',
+                                    href: 'https://www.instagram.com/waqasroyal08?evlk=MW1rcGt0NXF2bnk3OQ%3D%3D&utm_source=qr',
                                 },
                                 {
-                                    icon: <GlobalOutlined />,
-                                    name: 'Website',
-                                    href: 'https://my-store-eta-ten.vercel.app',
+                                    icon: <TikTokFilled />,
+                                    name: 'tiktok',
+                                    href: 'https://www.tiktok.com/@waqasroyal08',
                                 },
                             ].map((s, idx) => (
                                 <a
@@ -278,7 +278,7 @@ const Footer = () => {
                         <ul className="list-unstyled m-0 d-flex flex-column gap-3">
                             <li className="d-flex align-items-center gap-2 small" style={{ fontSize: '13px', color: '#5A5A54' }}>
                                 <EnvironmentFilled style={{ color: '#525E46', fontSize: '14px' }} />
-                                <span>Waqas Royal, Sialkot, Pakistan</span>
+                                <span>Waqas Royal,Sialkot,Panjab, Pakistan</span>
                             </li>
                             <li className="d-flex align-items-center gap-2 small" style={{ fontSize: '13px', color: '#5A5A54' }}>
                                 <PhoneFilled style={{ color: '#525E46', fontSize: '14px' }} />
