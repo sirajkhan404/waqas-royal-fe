@@ -102,14 +102,14 @@ const HeroCarousel = () => {
                     position: absolute;
                     width: 260px;
                     height: 315px;
-                    border-radius: 22px;
+                    border-radius: 24px;
                     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                                 opacity 0.55s ease,
                                 filter 0.55s ease,
                                 box-shadow 0.55s ease;
-                    transform-style: preserve-3d;
                     cursor: pointer;
                     overflow: hidden;
+                    isolation: isolate;
                     background: #FFFFFF;
                     border: 1px solid rgba(20, 20, 20, 0.1);
                 }
@@ -223,7 +223,7 @@ const HeroCarousel = () => {
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     background: '#F4F4F1',
-                                    padding: '16px',
+                                    padding: '16px 16px 40px',
                                 }}
                             >
                                 <img
@@ -231,9 +231,12 @@ const HeroCarousel = () => {
                                     alt={slide.name}
                                     style={{
                                         width: '100%',
-                                        height: '100%',
-                                        objectFit: 'contain',
-                                        borderRadius: '14px',
+                                        height: 'auto',
+                                        maxHeight: '100%',
+                                        aspectRatio: '1 / 1',
+                                        objectFit: 'cover',
+                                        borderRadius: '18px',
+                                        display: 'block',
                                         animation: isCenter ? 'hc3d-float 3.5s ease-in-out infinite' : 'none',
                                     }}
                                 />
@@ -247,6 +250,8 @@ const HeroCarousel = () => {
                                     left: 0,
                                     right: 0,
                                     padding: '24px 14px 12px',
+                                    borderBottomLeftRadius: '23px',
+                                    borderBottomRightRadius: '23px',
                                     background: 'linear-gradient(to top, rgba(20, 20, 20, 0.88) 15%, rgba(20, 20, 20, 0.45) 65%, transparent 100%)',
                                     color: '#FFFFFF',
                                     textAlign: 'center',

@@ -25,6 +25,7 @@ const ProductCard = ({ product, addedId, onAdd }) => {
 
     return (
         <div
+            className="wr-product-card"
             onMouseEnter={() => setHov(true)}
             onMouseLeave={() => setHov(false)}
             style={{
@@ -40,6 +41,32 @@ const ProductCard = ({ product, addedId, onAdd }) => {
                 flexDirection: "column",
             }}
         >
+            <style>{`
+                .wr-card-hover-cart {
+                    opacity: 0;
+                    transform: translateY(10px);
+                    pointer-events: none;
+                    transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+                }
+                .wr-product-card:hover .wr-card-hover-cart,
+                .wr-product-card:focus-within .wr-card-hover-cart,
+                .wr-card-hover-cart.is-added {
+                    opacity: 1;
+                    transform: translateY(0);
+                    pointer-events: auto;
+                }
+                .wr-card-mobile-cart {
+                    display: none;
+                }
+                @media (max-width: 767.98px), (hover: none) {
+                    .wr-card-hover-cart {
+                        display: none !important;
+                    }
+                    .wr-card-mobile-cart {
+                        display: flex !important;
+                    }
+                }
+            `}</style>
             {/* Image Frame */}
             <div style={{ height: "clamp(165px, 45vw, 235px)", overflow: "hidden", position: "relative", background: T.surfaceMuted }}>
                 <img
@@ -127,6 +154,54 @@ const ProductCard = ({ product, addedId, onAdd }) => {
                         Export Ready
                     </span>
                 )}
+
+                {/* Hover Add to Cart Button (Desktop) */}
+                <button
+                    type="button"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onAdd(product);
+                    }}
+                    disabled={oos}
+                    className={`wr-card-hover-cart ${added ? "is-added" : ""}`}
+                    style={{
+                        position: "absolute",
+                        bottom: 10,
+                        left: 10,
+                        right: 50,
+                        height: "34px",
+                        padding: "0 12px",
+                        borderRadius: "999px",
+                        border: "none",
+                        fontWeight: 600,
+                        fontSize: "12.5px",
+                        color: "#FFFFFF",
+                        background: added ? T.sageDark : oos ? "#9CA3AF" : "rgba(20, 20, 20, 0.92)",
+                        backdropFilter: "blur(6px)",
+                        WebkitBackdropFilter: "blur(6px)",
+                        boxShadow: "0 6px 18px rgba(20, 20, 20, 0.24)",
+                        cursor: oos ? "not-allowed" : "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "6px",
+                        zIndex: 3,
+                        whiteSpace: "nowrap",
+                    }}
+                >
+                    {added ? (
+                        <>
+                            <CheckOutlined /> Added to Cart
+                        </>
+                    ) : oos ? (
+                        "Out of Stock"
+                    ) : (
+                        <>
+                            <ShoppingCartOutlined /> Add to Cart
+                        </>
+                    )}
+                </button>
 
                 {/* Floating Favorite Button */}
                 <button
@@ -226,6 +301,7 @@ const ProductCard = ({ product, addedId, onAdd }) => {
                 <button
                     onClick={() => onAdd(product)}
                     disabled={oos}
+                    className="wr-card-mobile-cart"
                     style={{
                         width: "100%",
                         padding: "8px 12px",
@@ -237,7 +313,6 @@ const ProductCard = ({ product, addedId, onAdd }) => {
                         background: added ? T.sageDark : oos ? "#D4D4D0" : T.ink,
                         cursor: oos ? "not-allowed" : "pointer",
                         transition: "background 0.22s ease, transform 0.2s ease",
-                        display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         gap: "6px",
