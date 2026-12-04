@@ -388,24 +388,6 @@ const Footer = () => {
                         <div className="col-12 col-md-6 small" style={{ fontSize: '13px', color: '#6A6A64' }}>
                             © {year} <span className="fw-bold" style={{ color: '#141414' }}>Waqas Royal</span>. All rights reserved.
                         </div>
-                        <div className="col-12 col-md-6 text-md-end">
-                            <div className="d-inline-flex align-items-center gap-2 flex-wrap justify-content-center justify-content-md-end">
-                                <span
-                                    className="badge d-inline-flex align-items-center gap-1 px-3 py-2 rounded-pill"
-                                    style={{ background: '#FFFFFF', border: '1px solid #E5E5E0', color: '#141414', fontSize: '11px', fontWeight: 600 }}
-                                >
-                                    <CreditCardFilled style={{ color: '#525E46' }} />
-                                    <span>Cash on Delivery</span>
-                                </span>
-                                <span
-                                    className="badge d-inline-flex align-items-center gap-1 px-3 py-2 rounded-pill"
-                                    style={{ background: '#FFFFFF', border: '1px solid #E5E5E0', color: '#141414', fontSize: '11px', fontWeight: 600 }}
-                                >
-                                    <LockFilled style={{ color: '#525E46' }} />
-                                    <span>Secure SSL 256-Bit</span>
-                                </span>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
