@@ -5,6 +5,7 @@ import { ConfigProvider, App as AntdApp } from "antd"
 import Routes from "./pages/Routes"
 import ScreenLoader from "./components/Misc/screenLoader"
 import { useAuth } from "./context/Auth";
+import NotificationProvider from "./context/NotificationContext";
 import { useEffect } from "react";
 
 const GlobalMessageSetter = () => {
@@ -31,10 +32,12 @@ const App = () => {
       <ConfigProvider theme={{ token: { colorPrimary: "#1d3357" }, components: { Button: { controlOutlineWidth: 0 } } }}>
         <AntdApp>
           <GlobalMessageSetter />
-          {!isAppLoading
-            ? <Routes />
-            : <ScreenLoader />
-          }
+          <NotificationProvider>
+            {!isAppLoading
+              ? <Routes />
+              : <ScreenLoader />
+            }
+          </NotificationProvider>
         </AntdApp>
       </ConfigProvider>
     </>

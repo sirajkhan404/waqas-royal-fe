@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../../../context/Auth"
+import { useNotifications } from "../../../context/notificationStore"
+import { unlockAudio } from "../../../utils/notificationSound"
 import axios from "axios"
 import {
     MailOutlined,
@@ -16,6 +18,7 @@ const initialState = { email: "", password: "" }
 
 const Login = () => {
     const { readProfile } = useAuth()
+    const { notifyUserLogin } = useNotifications()
     const navigate = useNavigate()
 
     const [state, setState] = useState(initialState)
@@ -49,6 +52,7 @@ const Login = () => {
         }
 
         const userData = { email: cleanEmail, password }
+        unlockAudio()
         setIsProcessing(true)
 
         axios.post(`${window.api}/api/auth/login`, userData)
@@ -62,6 +66,7 @@ const Login = () => {
                     }
                     localStorage.setItem("jwt", data.token)
                     readProfile(data.token)
+                    notifyUserLogin({ email: cleanEmail })
                     window.toastify("Welcome back! Login successful", "success")
                     navigate("/dashboard")
                 } else {

@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/Auth";
+import { useNotifications } from "../context/notificationStore";
+import { unlockAudio } from "../utils/notificationSound";
 import { useNavigate } from "react-router-dom";
 import {
     ShoppingCartOutlined,
@@ -16,6 +18,7 @@ import {
 const CartSidebar = ({ isOpen, onClose }) => {
     const { cartItems, removeFromCart, updateQty, clearCart, totalAmount } = useCart();
     const { isAuth, user } = useAuth();
+    const { notifyOrderCreated } = useNotifications();
     const navigate = useNavigate();
 
     const [showCheckout, setShowCheckout] = useState(false);
@@ -36,6 +39,7 @@ const CartSidebar = ({ isOpen, onClose }) => {
             setError("Kripya tamam fields ko fill karein.");
             return;
         }
+        unlockAudio();
         setLoading(true);
         setError("");
         try {
@@ -47,11 +51,17 @@ const CartSidebar = ({ isOpen, onClose }) => {
                 quantity: i.quantity,
                 imageURL: i.imageURL,
             }));
-            await axios.post(
+            const res = await axios.post(
                 `${window.api}/api/orders/create`,
                 { products, totalAmount: grandTotal, shippingAddress: form, paymentMethod },
                 { headers: { Authorization: `Bearer ${jwt}` } }
             );
+            notifyOrderCreated({
+                order: res.data?.order,
+                customerName: form.fullName,
+                totalAmount: grandTotal,
+                city: form.city,
+            });
             setSuccess(true);
             clearCart();
             setTimeout(() => {

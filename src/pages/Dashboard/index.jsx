@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/Auth";
+import NotificationBell from "@/components/Misc/NotificationBell";
 import Routes from "./Routes";
 import {
     DashboardOutlined,
@@ -194,8 +195,9 @@ const Dashboard = () => {
                         </div>
                     </div>
 
-                    {/* Right: User info & logout */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                    {/* Right: Notifications (superAdmin only), User info & logout */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        {user?.role === "superAdmin" && <NotificationBell />}
                         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                             <div className="d-none d-md-block text-end">
                                 <div style={{ fontSize: "13px", fontWeight: 700, color: "#0f172a", lineHeight: 1.2 }}>

@@ -1,6 +1,8 @@
 import React, { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import axios from "axios"
+import { useNotifications } from "../../../context/notificationStore"
+import { unlockAudio } from "../../../utils/notificationSound"
 import {
     UserOutlined,
     MailOutlined,
@@ -26,6 +28,7 @@ const initialState = { name: "", email: "", password: "", confirmPassword: "" }
 
 const Register = () => {
     const navigate = useNavigate()
+    const { notifyUserRegistered } = useNotifications()
 
     const [state, setState] = useState(initialState)
     const [isProcessing, setIsProcessing] = useState(false)
@@ -83,12 +86,14 @@ const Register = () => {
         }
 
         const user = { fullName, email: cleanEmail, password }
+        unlockAudio()
         setIsProcessing(true)
 
         axios.post(`${window.api}/api/auth/register`, user)
             .then((res) => {
                 const { status } = res
                 if (status === 201 || status === 200) {
+                    notifyUserRegistered({ fullName, email: cleanEmail })
                     window.toastify("Account Created Successfully! Welcome to Waqas Royal", "success")
                     navigate("/auth/login")
                 }
